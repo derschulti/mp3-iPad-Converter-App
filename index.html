@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WAV → MP3</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b1020">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="WAV→MP3">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>WAV → MP3</h1>
+    <p class="sub">Läuft komplett auf deinem iPad – nichts wird hochgeladen.</p>
+    <span id="status" class="badge">…</span>
+  </header>
+
+  <label id="drop" class="drop" for="file">
+    <span class="big">WAV-Dateien auswählen</span>
+    <span class="small">Tippen zum Auswählen (mehrere möglich) oder Dateien hierher ziehen</span>
+    <input id="file" type="file" accept=".wav,audio/wav,audio/x-wav,audio/wave" multiple>
+  </label>
+
+  <section class="opts">
+    <label for="bitrate">Qualität</label>
+    <select id="bitrate">
+      <option value="128">128 kbit/s – klein</option>
+      <option value="192">192 kbit/s – gut</option>
+      <option value="256">256 kbit/s – sehr gut</option>
+      <option value="320" selected>320 kbit/s – maximal</option>
+    </select>
+  </section>
+
+  <ul id="list" aria-live="polite"></ul>
+
+  <div class="actions">
+    <button id="convert" class="primary" disabled>In MP3 umwandeln</button>
+    <button id="all" class="secondary" hidden>Alle herunterladen</button>
+    <button id="clear" class="ghost" hidden>Liste leeren</button>
+  </div>
+
+  <footer>MP3-Encoder: <a href="http://lame.sourceforge.net/" target="_blank" rel="noopener">LAME</a> via lamejs (LGPL)</footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
