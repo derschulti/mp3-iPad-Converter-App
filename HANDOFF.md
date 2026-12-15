@@ -13,6 +13,7 @@ Funktionsfähige, offline-fähige PWA (v1.0). Unit- und E2E-Tests laufen lokal g
 - [x] Service Worker (cache-first, Precache aller Dateien), Badge „Offline bereit“
 - [x] Tests: `tests/wav.test.js`, `tests/e2e.js` (inkl. Offline-Reload)
 - [x] `CLAUDE.md` und `HANDOFF.md` angelegt
+- [x] GitHub-Pages-Workflow `.github/workflows/pages.yml` vorbereitet (läuft bei Push auf `main`)
 
 ## Bekannte Probleme / Einschränkungen
 - Nicht auf realem iPad/Safari verifiziert (Download-Verhalten, „Alle herunterladen“ löst mehrere Downloads nacheinander aus; Safari kann Rückfrage zeigen).
@@ -20,9 +21,9 @@ Funktionsfähige, offline-fähige PWA (v1.0). Unit- und E2E-Tests laufen lokal g
 - Nur WAV als Eingang (kein ADPCM/komprimiertes WAV, kein AIFF/FLAC).
 - Resampling ist linear (ohne Tiefpass) – für Ausnahmefälle (>48 kHz) ausreichend, nicht audiophil.
 - Bitrate-Auswahl gilt für alle Dateien der Warteschlange zum Zeitpunkt des Starts je Datei.
-- Nicht eingecheckt/Deployment: Es gibt noch keinen Hosting-Ort (HTTPS nötig, damit der SW auf dem iPad läuft).
+- Deployment noch nicht aktiviert: Branch muss nach `main` gemergt und Pages-Source in den Repo-Einstellungen auf „GitHub Actions“ gestellt werden (siehe unten).
 
 ## Nächste Schritte
-1. Auf HTTPS hosten (z. B. GitHub Pages) und auf dem iPad installieren/testen (Offline-Modus, Download in „Dateien“).
+1. **Pages aktivieren:** Repo → Settings → Pages → Source „GitHub Actions“; Branch nach `main` mergen (löst Deployment aus) oder Workflow manuell starten. URL: `https://derschulti.github.io/mp3-iPad-Converter-App/`. Dann auf dem iPad in Safari öffnen → Teilen → „Zum Home-Bildschirm“, einmal online starten bis „Offline bereit“ erscheint, danach Flugmodus testen.
 2. Optional: ZIP-Sammeldownload, Share-Sheet-Button (`navigator.share`), Streaming-Parsing für große Dateien.
 3. Optional: Metadaten-/ID3-Tags, VBR-Modus, englische Lokalisierung.

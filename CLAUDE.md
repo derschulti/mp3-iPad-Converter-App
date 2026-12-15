@@ -16,6 +16,7 @@ Reine statische Dateien, **kein Build-Schritt, kein Bundler, keine Laufzeit-Abh�
 | `vendor/lame.min.js` | lamejs 1.2.1 (LGPL, Lizenz in `vendor/lamejs-LICENSE.txt`) – lokal eingebunden, nie per CDN |
 | `sw.js` | Service Worker, cache-first, Precache aller App-Dateien |
 | `manifest.json`, `icons/` | PWA-Manifest und Icons (`icon.svg` ist die Quelle der PNGs) |
+| `.github/workflows/pages.yml` | Deployment auf GitHub Pages |
 | `tests/` | `wav.test.js` (Node, Parser+Encoder), `e2e.js` (Playwright: Konvertierung + Offline-Reload), `make-icons.js` |
 
 Datenfluss: Dateiauswahl → `File.arrayBuffer()` → Worker (Transfer) → `parseWav` → ggf. Resample auf MP3-Rate (88,2/96 kHz → 44,1/48 kHz) → max. 2 Kanäle → `Mp3Encoder` → Blob → `URL.createObjectURL` → Download.
@@ -30,7 +31,7 @@ node tests/wav.test.js           # Unit-Test Parser + Encoder
 node tests/e2e.js                # E2E inkl. Offline-Reload (Playwright vorinstalliert)
 node tests/make-icons.js         # PNG-Icons aus icons/icon.svg neu erzeugen
 ```
-Deployment: Ordner auf beliebigen **HTTPS**-Static-Host legen (z. B. GitHub Pages); Pfade sind relativ, Unterverzeichnisse funktionieren.
+Deployment: GitHub Pages über `.github/workflows/pages.yml` (Push auf `main` oder manuell; führt `tests/wav.test.js` aus und veröffentlicht nur App-Dateien, nicht `tests/`/Doku). **Neue App-Datei ⇒ auch die `cp`-Zeile im Workflow ergänzen.** Pfade sind relativ, Unterverzeichnis `/<repo>/` funktioniert. Es muss in den Repo-Einstellungen Pages → Source = „GitHub Actions“ gewählt sein.
 
 ## Konventionen
 - Deutsch für UI-Texte, Doku und Commit-Nachrichten-Inhalt; Code-Bezeichner englisch.
