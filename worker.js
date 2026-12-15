@@ -4,7 +4,7 @@ importScripts('vendor/lame.min.js', 'wav.js');
 self.onmessage = function (e) {
   var m = e.data;
   try {
-    var wav = WavTools.parseWav(m.buffer);
+    var wav = m.channels ? { sampleRate: m.sampleRate, channels: m.channels, frames: m.channels[0].length } : WavTools.parseWav(m.buffer);
     if (wav.frames === 0) throw new Error('Die Datei enthält keine Audiodaten.');
     var rate = WavTools.pickTargetRate(wav.sampleRate);
     var chans = WavTools.toStereoOrMono(wav.channels).map(function (c) {

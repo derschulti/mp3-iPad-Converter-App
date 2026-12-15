@@ -20,6 +20,13 @@
   function mp3Name(n) { return n.replace(/\.[^.]+$/, '') + '.mp3'; }
   function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
 
+  function isWav(f) { return /\.wave?$/i.test(f.name) || /wav/i.test(f.type); }
+  function decodeCompressed(buf) {
+    var Ctx = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    var ctx = new Ctx(2, 1, 44100);
+    return new Promise(function (res, rej) { ctx.decodeAudioData(buf, res, rej); });
+  }
+
   function getWorker() {
     if (worker) return worker;
     worker = new Worker('worker.js');
@@ -77,7 +84,7 @@
 
   function addFiles(list) {
     Array.prototype.forEach.call(list, function (f) {
-      if (!/\.wav?$/i.test(f.name) && !/wav/i.test(f.type)) return;
+      if (!/\.(wav|wave|m4a|mp4|aac)$/i.test(f.name) && !/wav|mp4|m4a|aac/i.test(f.type)) return;
       items.push({ id: ++seq, file: f, state: 'queued', progress: 0 });
     });
     render();
@@ -89,8 +96,19 @@
     if (!it) { busy = false; render(); return; }
     busy = true; it.state = 'working'; render();
     it.file.arrayBuffer().then(function (buf) {
-      getWorker().postMessage({ id: it.id, buffer: buf, bitrate: +$('bitrate').value }, [buf]);
-    }).catch(function () { finishCurrent({ id: it.id, error: 'Datei konnte nicht gelesen werden.' }); });
+      if (isWav(it.file)) {
+        getWorker().postMessage({ id: it.id, buffer: buf, bitrate: +$('bitrate').value }, [buf]);
+        return;
+      }
+      // M4A/AAC: vom System-Decoder (Web Audio) dekodieren, PCM an den Worker geben.
+      return decodeCompressed(buf).then(function (ab) {
+        var chans = [], transfer = [];
+        for (var c = 0; c < ab.numberOfChannels; c++) {
+          var d = ab.getChannelData(c).slice(); chans.push(d); transfer.push(d.buffer);
+        }
+        getWorker().postMessage({ id: it.id, channels: chans, sampleRate: ab.sampleRate, bitrate: +$('bitrate').value }, transfer);
+      });
+    }).catch(function () { finishCurrent({ id: it.id, error: 'Datei konnte nicht gelesen oder dekodiert werden.' }); });
   }
   function finishCurrent(m) {
     var it = items.filter(function (i) { return i.state === 'working'; })[0];

@@ -24,6 +24,9 @@ function wav() {
   await p.setInputFiles('#file', { name: 'test.wav', mimeType: 'audio/wav', buffer: wav() });
   await p.click('#convert'); await p.waitForSelector('li.done .dl', { timeout: 20000 });
   const dl = await Promise.all([p.waitForEvent('download'), p.click('li.done .dl')]);
+  await p.setInputFiles('#file', { name: 'song.m4a', mimeType: 'audio/mp4', buffer: wav() });
+  await p.click('#convert'); await p.waitForSelector('li.done:nth-child(2) .dl', { timeout: 20000 });
+  console.log('Dekodier-Pfad (m4a) ok');
   const out = '/tmp/claude-0/s/316876505525/scratchpad/out.mp3'; await dl[0].saveAs(out);
   const buf = fs.readFileSync(out); console.log('MP3', dl[0].suggestedFilename(), buf.length, 'Byte');
   if (buf.length < 10000 || !(buf[0] === 0xFF || buf.slice(0, 3).toString() === 'ID3')) throw new Error('MP3 ungültig');

@@ -1,6 +1,6 @@
 # HANDOFF.md – Projektstatus
 
-_Stand: 2026-12-15 · Branch: `claude/eager-faraday-1wu56a`_
+_Stand: 2026-12-15 (M4A-Support ergänzt) · Branch: `claude/eager-faraday-1wu56a`_
 
 ## Status
 Funktionsfähige, offline-fähige PWA (v1.0). Unit- und E2E-Tests laufen lokal grün (Chromium/Playwright). **Auf echtem iPad noch nicht getestet.**
@@ -13,12 +13,14 @@ Funktionsfähige, offline-fähige PWA (v1.0). Unit- und E2E-Tests laufen lokal g
 - [x] Service Worker (cache-first, Precache aller Dateien), Badge „Offline bereit“
 - [x] Tests: `tests/wav.test.js`, `tests/e2e.js` (inkl. Offline-Reload)
 - [x] `CLAUDE.md` und `HANDOFF.md` angelegt
+- [x] M4A/AAC/MP4-Audio als Eingabe: Dekodierung über Web Audio (`OfflineAudioContext.decodeAudioData`, 44,1 kHz) im Hauptthread, PCM geht an den Worker; WAV läuft weiter über den eigenen Parser
 - [x] GitHub-Pages-Workflow `.github/workflows/pages.yml` vorbereitet (läuft bei Push auf `main`)
 
 ## Bekannte Probleme / Einschränkungen
 - Nicht auf realem iPad/Safari verifiziert (Download-Verhalten, „Alle herunterladen“ löst mehrere Downloads nacheinander aus; Safari kann Rückfrage zeigen).
 - Sehr große WAVs (> ~500 MB) können im iPad-Speicher knapp werden (komplette Datei wird in den RAM gelesen).
-- Nur WAV als Eingang (kein ADPCM/komprimiertes WAV, kein AIFF/FLAC).
+- Eingang: WAV und M4A/AAC. Kein ADPCM-WAV, kein AIFF/FLAC. M4A hängt vom Safari-Decoder ab (geschützte/DRM-Dateien aus Apple Music gehen nicht); M4A wird auf 44,1 kHz resampled.
+- **M4A nur über den Dekodierpfad getestet** (Test-Chromium hat keinen AAC-Decoder, E2E nutzt eine WAV mit .m4a-Endung) – echter M4A-Test auf dem iPad steht aus.
 - Resampling ist linear (ohne Tiefpass) – für Ausnahmefälle (>48 kHz) ausreichend, nicht audiophil.
 - Bitrate-Auswahl gilt für alle Dateien der Warteschlange zum Zeitpunkt des Starts je Datei.
 - Deployment noch nicht aktiviert: Branch muss nach `main` gemergt und Pages-Source in den Repo-Einstellungen auf „GitHub Actions“ gestellt werden (siehe unten).
