@@ -1,6 +1,6 @@
 # HANDOFF.md – Projektstatus
 
-_Stand: 2026-12-15 (M4A-Support ergänzt) · Branch: `claude/eager-faraday-1wu56a`_
+_Stand: 2026-12-15 (Teilen-Button ergänzt, SW-Cache v4) · Branch: `claude/eager-faraday-1wu56a`_
 
 ## Status
 Funktionsfähige, offline-fähige PWA (v1.0). Unit- und E2E-Tests laufen lokal grün (Chromium/Playwright). **Auf echtem iPad noch nicht getestet.**
@@ -14,6 +14,7 @@ Funktionsfähige, offline-fähige PWA (v1.0). Unit- und E2E-Tests laufen lokal g
 - [x] Tests: `tests/wav.test.js`, `tests/e2e.js` (inkl. Offline-Reload)
 - [x] `CLAUDE.md` und `HANDOFF.md` angelegt
 - [x] M4A/AAC/MP4-Audio als Eingabe: Dekodierung über Web Audio (`OfflineAudioContext.decodeAudioData`, 44,1 kHz) im Hauptthread, PCM geht an den Worker; WAV läuft weiter über den eigenen Parser
+- [x] „Teilen“-Button je fertiger MP3 (Web Share API mit Datei: AirDrop, „In Dateien sichern“, andere Apps); erscheint nur, wenn der Browser Datei-Teilen unterstützt (iPadOS Safari: ja)
 - [x] GitHub-Pages-Workflow `.github/workflows/pages.yml` vorbereitet (läuft bei Push auf `main`)
 
 ## Bekannte Probleme / Einschränkungen
@@ -27,5 +28,5 @@ Funktionsfähige, offline-fähige PWA (v1.0). Unit- und E2E-Tests laufen lokal g
 
 ## Nächste Schritte
 1. **Pages aktivieren:** Repo → Settings → Pages → Source „GitHub Actions“; Branch nach `main` mergen (löst Deployment aus) oder Workflow manuell starten. URL: `https://derschulti.github.io/mp3-iPad-Converter-App/`. Dann auf dem iPad in Safari öffnen → Teilen → „Zum Home-Bildschirm“, einmal online starten bis „Offline bereit“ erscheint, danach Flugmodus testen.
-2. Optional: ZIP-Sammeldownload, Share-Sheet-Button (`navigator.share`), Streaming-Parsing für große Dateien.
+2. Optional: ZIP-Sammeldownload, Streaming-Parsing für große Dateien.
 3. Optional: Metadaten-/ID3-Tags, VBR-Modus, englische Lokalisierung.

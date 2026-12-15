@@ -18,12 +18,16 @@ function wav() {
   await new Promise(r => srv.listen(8123, r));
   const br = await chromium.launch(); const ctx = await br.newContext(); const p = await ctx.newPage();
   const errs = []; p.on('pageerror', e => errs.push(e.message));
+  await p.addInitScript(() => { window.__shared = null; navigator.canShare = () => true; navigator.share = d => { window.__shared = d.files[0].name; return Promise.resolve(); }; });
   await p.goto('http://localhost:8123/'); await p.waitForSelector('#status.ready');
   await ctx.setOffline(true); await p.reload(); await p.waitForSelector('#drop');
   console.log('Offline-Reload ok');
   await p.setInputFiles('#file', { name: 'test.wav', mimeType: 'audio/wav', buffer: wav() });
   await p.click('#convert'); await p.waitForSelector('li.done .dl', { timeout: 20000 });
-  const dl = await Promise.all([p.waitForEvent('download'), p.click('li.done .dl')]);
+  const dl = await Promise.all([p.waitForEvent('download'), p.click('li.done a.dl')]);
+  await p.click('li.done .share'); 
+  if (await p.evaluate(() => window.__shared) !== 'test.mp3') throw new Error('Teilen fehlgeschlagen');
+  console.log('Teilen-Button ok');
   await p.setInputFiles('#file', { name: 'song.m4a', mimeType: 'audio/mp4', buffer: wav() });
   await p.click('#convert'); await p.waitForSelector('li.done:nth-child(2) .dl', { timeout: 20000 });
   console.log('Dekodier-Pfad (m4a) ok');

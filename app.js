@@ -53,7 +53,12 @@
         var a = document.createElement('a');
         a.className = 'dl'; a.textContent = 'Laden';
         a.href = it.url; a.download = mp3Name(it.file.name);
-        a.onclick = function (ev) { if (navigator.canShare && !('download' in a)) { ev.preventDefault(); share(it); } };
+        if (canShareFiles(it)) {
+          var sh = document.createElement('button');
+          sh.className = 'dl share'; sh.textContent = 'Teilen';
+          sh.onclick = function () { share(it); };
+          row.appendChild(sh);
+        }
         row.appendChild(a);
       }
       if (!busy) {
@@ -73,9 +78,14 @@
     void pending;
   }
 
+  function mp3File(it) { return new File([it.blob], mp3Name(it.file.name), { type: 'audio/mpeg' }); }
+  function canShareFiles(it) {
+    try { return !!(navigator.canShare && navigator.share && navigator.canShare({ files: [mp3File(it)] })); }
+    catch (e) { return false; }
+  }
+  // Teilen-Menü (AirDrop, „In Dateien sichern“, andere Apps). Abbruch durch den Nutzer ist kein Fehler.
   function share(it) {
-    var f = new File([it.blob], mp3Name(it.file.name), { type: 'audio/mpeg' });
-    if (navigator.canShare && navigator.canShare({ files: [f] })) navigator.share({ files: [f] }).catch(function () {});
+    navigator.share({ files: [mp3File(it)] }).catch(function () {});
   }
   function remove(it) {
     if (it.url) URL.revokeObjectURL(it.url);
