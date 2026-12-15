@@ -1,7 +1,7 @@
 # CLAUDE.md – WAV→MP3 PWA (iPad)
 
 ## Zweck
-Offline-fähige Progressive Web App: konvertiert WAV-Dateien **lokal im Browser** (kein Upload, kein Backend) in MP3. Zielgerät: iPad (Safari, „Zum Home-Bildschirm“), Touch-optimiert.
+Offline-fähige Progressive Web App: konvertiert WAV- und M4A-Dateien **lokal im Browser** (kein Upload, kein Backend) in MP3. Zielgerät: iPad (Safari, „Zum Home-Bildschirm“), Touch-optimiert.
 
 ## Architektur
 Reine statische Dateien, **kein Build-Schritt, kein Bundler, keine Laufzeit-Abhängigkeiten außer dem eingecheckten lamejs**.
@@ -19,7 +19,7 @@ Reine statische Dateien, **kein Build-Schritt, kein Bundler, keine Laufzeit-Abh�
 | `.github/workflows/pages.yml` | Deployment auf GitHub Pages |
 | `tests/` | `wav.test.js` (Node, Parser+Encoder), `e2e.js` (Playwright: Konvertierung + Offline-Reload), `make-icons.js` |
 
-Datenfluss: Dateiauswahl → `File.arrayBuffer()` → Worker (Transfer) → `parseWav` → ggf. Resample auf MP3-Rate (88,2/96 kHz → 44,1/48 kHz) → max. 2 Kanäle → `Mp3Encoder` → Blob → `URL.createObjectURL` → Download.
+Datenfluss: Dateiauswahl → `File.arrayBuffer()` → (WAV: Worker parst selbst mit `parseWav`; M4A/AAC/MP4: `app.js` dekodiert per `decodeAudioData` und schickt PCM-Kanäle an den Worker) → Worker → ggf. Resample auf MP3-Rate (88,2/96 kHz → 44,1/48 kHz) → max. 2 Kanäle → `Mp3Encoder` → Blob → `URL.createObjectURL` → Download.
 
 ## Tech-Stack
 Vanilla JS (ES5-Stil, IIFE, kein Modulsystem – bewusst, damit `importScripts` im Worker und Node-Tests ohne Tooling funktionieren), HTML5, CSS3, Service Worker, Web Worker, lamejs.
