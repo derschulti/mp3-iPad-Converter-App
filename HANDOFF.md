@@ -1,6 +1,6 @@
 # HANDOFF.md – Projektstatus
 
-_Stand: 2026-12-15 (Teilen-Button ergänzt, SW-Cache v4) · Branch: `claude/eager-faraday-1wu56a`_
+_Stand: 2026-12-15 (Tempo-Rechner ergänzt, SW-Cache v5) · Branch: `claude/eager-faraday-1wu56a`_
 
 ## Status
 Funktionsfähige, offline-fähige PWA (v1.0). Unit- und E2E-Tests laufen lokal grün (Chromium/Playwright). **Auf echtem iPad noch nicht getestet.**
@@ -15,6 +15,7 @@ Funktionsfähige, offline-fähige PWA (v1.0). Unit- und E2E-Tests laufen lokal g
 - [x] `CLAUDE.md` und `HANDOFF.md` angelegt
 - [x] M4A/AAC/MP4-Audio als Eingabe: Dekodierung über Web Audio (`OfflineAudioContext.decodeAudioData`, 44,1 kHz) im Hauptthread, PCM geht an den Worker; WAV läuft weiter über den eigenen Parser
 - [x] „Teilen“-Button je fertiger MP3 (Web Share API mit Datei: AirDrop, „In Dateien sichern“, andere Apps); erscheint nur, wenn der Browser Datei-Teilen unterstützt (iPadOS Safari: ja)
+- [x] Tempo-Rechner unter den Bedienelementen: Original-BPM = 100 %, Ziel-BPM → einzustellender Prozentwert (2 Nachkommastellen, Komma erlaubt, Werte bleiben per localStorage erhalten)
 - [x] GitHub-Pages-Workflow `.github/workflows/pages.yml` vorbereitet (läuft bei Push auf `main`)
 
 ## Bekannte Probleme / Einschränkungen

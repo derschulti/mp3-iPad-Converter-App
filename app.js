@@ -156,5 +156,23 @@
   ['dragenter', 'dragover'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('over'); }); });
   ['dragleave', 'drop'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('over'); }); });
   drop.addEventListener('drop', function (e) { addFiles(e.dataTransfer.files); });
+
+  // ---- Tempo-Rechner: Original-BPM = 100 %, Ergebnis = einzustellender Prozentwert ----
+  function num(v) { return parseFloat(String(v).replace(',', '.')); }
+  function fmt(n, d) { return n.toFixed(d).replace('.', ','); }
+  function tempo() {
+    var o = num($('bpm-orig').value), t = num($('bpm-target').value);
+    var out = $('tempo-out'), diff = $('tempo-diff');
+    if (!(o > 0) || !(t > 0)) { out.textContent = '–'; diff.textContent = ''; return; }
+    var pct = t / o * 100, d = pct - 100;
+    out.textContent = fmt(pct, 2) + ' %';
+    diff.textContent = Math.abs(d) < 0.005 ? 'Unverändert' : (d > 0 ? '+' : '−') + fmt(Math.abs(d), 2) + ' % ' + (d > 0 ? 'schneller' : 'langsamer');
+  }
+  ['bpm-orig', 'bpm-target'].forEach(function (id) { $(id).addEventListener('input', tempo); });
+  try { ['bpm-orig', 'bpm-target'].forEach(function (id) { var v = localStorage.getItem(id); if (v) $(id).value = v; }); } catch (e) {}
+  ['bpm-orig', 'bpm-target'].forEach(function (id) {
+    $(id).addEventListener('input', function () { try { localStorage.setItem(id, $(id).value); } catch (e) {} });
+  });
+  tempo();
   render();
 })();
