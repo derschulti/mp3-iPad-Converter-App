@@ -1,6 +1,6 @@
 /* Service Worker: Cache-first, alle App-Dateien werden bei der Installation vorab gecacht.
  * Bei jeder Änderung an einer App-Datei VERSION erhöhen! */
-var VERSION = 'v4';
+var VERSION = 'v5';
 var CACHE = 'wav2mp3-' + VERSION;
 var FILES = ['./', 'index.html', 'styles.css', 'app.js', 'worker.js', 'wav.js',
   'vendor/lame.min.js', 'manifest.json', 'icons/icon.svg', 'icons/icon-180.png',

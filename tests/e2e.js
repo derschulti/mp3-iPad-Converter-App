@@ -22,6 +22,11 @@ function wav() {
   await p.goto('http://localhost:8123/'); await p.waitForSelector('#status.ready');
   await ctx.setOffline(true); await p.reload(); await p.waitForSelector('#drop');
   console.log('Offline-Reload ok');
+  await p.fill('#bpm-orig', '112'); await p.fill('#bpm-target', '114');
+  if ((await p.textContent('#tempo-out')) !== '101,79 %') throw new Error('Tempo-Rechner: ' + await p.textContent('#tempo-out'));
+  await p.fill('#bpm-target', '100,8');
+  if ((await p.textContent('#tempo-out')) !== '90,00 %') throw new Error('Tempo-Rechner Komma');
+  console.log('Tempo-Rechner ok');
   await p.setInputFiles('#file', { name: 'test.wav', mimeType: 'audio/wav', buffer: wav() });
   await p.click('#convert'); await p.waitForSelector('li.done .dl', { timeout: 20000 });
   const dl = await Promise.all([p.waitForEvent('download'), p.click('li.done a.dl')]);

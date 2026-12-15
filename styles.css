@@ -31,3 +31,13 @@ button:disabled{opacity:.4}
 footer{margin-top:32px;text-align:center;color:var(--mut);font-size:13px}footer a{color:var(--mut)}
 [hidden]{display:none!important}
 .share{background:var(--acc);color:#fff;border:0}
+
+.tempo{margin-top:28px;padding:18px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+.tempo h2{margin:0 0 4px;font-size:22px}
+.tempo .small{color:var(--mut);font-size:14px;margin:0 0 12px}
+.tempo-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tempo-row label{display:flex;flex-direction:column;gap:6px;color:var(--mut);font-size:14px}
+.tempo input{min-height:56px;font:inherit;font-size:24px;text-align:center;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:14px;width:100%}
+.tempo-out{margin-top:16px;text-align:center;font-size:44px;font-weight:700;color:var(--acc)}
+
+#tempo-diff{text-align:center;margin:4px 0 0}

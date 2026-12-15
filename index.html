@@ -46,6 +46,17 @@
     <button id="clear" class="ghost" hidden>Liste leeren</button>
   </div>
 
+  <section class="tempo" aria-labelledby="tempo-h">
+    <h2 id="tempo-h">Tempo-Rechner</h2>
+    <p class="small">Originaltempo = 100 %. Gib das gewünschte Tempo ein und stelle den angezeigten Prozentwert in deiner anderen App ein.</p>
+    <div class="tempo-row">
+      <label for="bpm-orig">Original (BPM)<input id="bpm-orig" type="text" inputmode="decimal" autocomplete="off" placeholder="112"></label>
+      <label for="bpm-target">Ziel (BPM)<input id="bpm-target" type="text" inputmode="decimal" autocomplete="off" placeholder="114"></label>
+    </div>
+    <div id="tempo-out" class="tempo-out" aria-live="polite">–</div>
+    <div id="tempo-diff" class="small"></div>
+  </section>
+
   <footer>MP3-Encoder: <a href="http://lame.sourceforge.net/" target="_blank" rel="noopener">LAME</a> via lamejs (LGPL)</footer>
 </main>
 <script src="app.js"></script>

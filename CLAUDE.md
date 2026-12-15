@@ -10,7 +10,7 @@ Reine statische Dateien, **kein Build-Schritt, kein Bundler, keine Laufzeit-Abh�
 |---|---|
 | `index.html` | UI-Gerüst, PWA-/iOS-Meta-Tags |
 | `styles.css` | Dark-UI, Touch-Ziele ≥ 48 px, Safe-Area-Insets |
-| `app.js` | UI-Logik: Dateiliste, sequenzielle Queue, Download (`<a download>`), SW-Registrierung, Offline-Badge |
+| `app.js` | UI-Logik: Dateiliste, sequenzielle Queue, Download (`<a download>`), SW-Registrierung, Offline-Badge, Tempo-Rechner (BPM→%) |
 | `worker.js` | Web Worker: parst WAV, Downmix/Resample, kodiert mit lamejs, meldet Fortschritt, liefert MP3-Blob |
 | `wav.js` | UMD-Modul (Worker **und** Node): WAV-Parser (PCM 8/16/24/32, Float 32/64, EXTENSIBLE), Resampling, Stereo-Downmix, Float→Int16 |
 | `vendor/lame.min.js` | lamejs 1.2.1 (LGPL, Lizenz in `vendor/lamejs-LICENSE.txt`) – lokal eingebunden, nie per CDN |
